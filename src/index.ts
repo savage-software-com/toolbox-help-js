@@ -22,11 +22,19 @@
 /** The version of this client. */
 export const VERSION = '0.1.0';
 
-/** A language of the names and messages. */
-export type Language = 'nl' | 'en' | 'it';
+/** A language of Help's own messages and words. */
+export type MessageLanguage = 'nl' | 'en' | 'it';
 
-/** The languages Help speaks. */
-export const LANGUAGES = ['nl', 'en', 'it'] as const satisfies readonly Language[];
+/**
+ * A language to ask for, such as da: the questions and the names of
+ * categories and tags come in it when the team has it (chosen at Account),
+ * otherwise in the team's main language; Help's own messages in it when it
+ * is nl, en or it, otherwise in Dutch.
+ */
+export type Language = MessageLanguage | (string & {});
+
+/** The languages of Help's own messages and words. */
+export const LANGUAGES = ['nl', 'en', 'it'] as const satisfies readonly MessageLanguage[];
 
 /** A category or a tag of the Help, with how many questions it has. */
 export interface Label {
@@ -328,7 +336,7 @@ export interface HelpOptions {
   key: string;
   /** Help's API; https://help.savage-software.com/api/v1 when absent. */
   baseUrl?: string;
-  /** The language of the names and messages: nl, en or it; otherwise Dutch. */
+  /** The language of the questions, names and messages, such as da (see Language). */
   language?: Language;
   /** The session of a member signed in with a code, for every call that takes one. */
   session?: string;

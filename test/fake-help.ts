@@ -3,7 +3,7 @@
 // against openapi.json. Members sign in with codes; lastCode(email) reads
 // the code "mailed".
 
-import type { Answer, Language, Problem, Question, QuestionSummary } from '../src/index.js';
+import type { Answer, Language, MessageLanguage, Problem, Question, QuestionSummary } from '../src/index.js';
 import { checkAnswer, checkRequest, match } from './contract.js';
 
 export const BASE = 'http://help.test/api/v1';
@@ -22,7 +22,12 @@ export interface Sent {
   body: unknown;
 }
 
-type Words = Record<Language, string>;
+type Words = Record<MessageLanguage, string> & Partial<Record<string, string>>;
+
+/** w in lang, else in Dutch, as Help gives a name it has not in a language. */
+function nameIn(w: Words, lang: Language): string {
+  return w[lang] ?? w.nl;
+}
 
 const messages: Record<string, Words> = {
   bad_key: {
@@ -446,12 +451,12 @@ export class FakeHelp {
             url: 'https://www.spaak.example/help',
             categories: categories.map((c) => ({
               slug: c.slug,
-              name: c.name[lang],
+              name: nameIn(c.name, lang),
               questions: this.#questions.filter((q) => q.public && q.category === c.slug).length,
             })),
             tags: tags.map((t) => ({
               slug: t.slug,
-              name: t.name[lang],
+              name: nameIn(t.name, lang),
               questions: this.#questions.filter((q) => q.public && q.tags.includes(t.slug)).length,
             })),
           },
@@ -712,7 +717,10 @@ export class FakeHelp {
       title: q.title,
       excerpt: q.body.replace(/\s+/g, ' ').slice(0, 200),
       language: q.language,
-      tags: q.tags.map((slug) => ({ slug, name: tags.find((t) => t.slug === slug)?.name[lang] ?? slug })),
+      tags: q.tags.map((slug) => ({
+        slug,
+        name: ((t) => (t ? nameIn(t.name, lang) : slug))(tags.find((t) => t.slug === slug)),
+      })),
       author: q.author,
       by_team: q.by === '',
       public: q.public,
@@ -727,7 +735,7 @@ export class FakeHelp {
       activity_at: time(q.activity),
       url: `https://www.spaak.example/help/${refOf(q.number, q.title)}`,
     };
-    if (category) summary.category = { slug: category.slug, name: category.name[lang] };
+    if (category) summary.category = { slug: category.slug, name: nameIn(category.name, lang) };
     return summary;
   }
 

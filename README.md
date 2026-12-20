@@ -71,9 +71,12 @@ Markdown.
 
 ## Languages
 
-Names and messages come in `nl`, `en` or `it`: the language of the call, or
-else that of the client, or else Dutch. The client sends it as `lang` (and
-`Accept-Language`).
+Ask for any language of the team, such as `da`: the language of the call,
+or else that of the client. Questions and the names of categories and tags
+come in it when the team has it (chosen at Account › Team › Talen), otherwise
+in the team's main language. Help's own messages come in `nl`, `en` or `it`,
+otherwise Dutch; the components' own words otherwise in English. The client
+sends it as `lang` (and `Accept-Language`).
 
 ## Errors
 

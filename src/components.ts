@@ -55,6 +55,7 @@ import {
   type VNode,
   WORDS,
   type Words,
+  wordsLanguageOf,
 } from './views.js';
 
 /** The events of the components; all bubble out of their shadow root. */
@@ -156,7 +157,7 @@ abstract class HelpElement extends Base {
   }
 
   get words(): Words {
-    return WORDS[this.language];
+    return WORDS[wordsLanguageOf(this.language)];
   }
 
   get helpKey(): string {

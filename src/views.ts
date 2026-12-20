@@ -5,7 +5,7 @@
  * text; only the `html` Help wrote, and sanitised, goes in as HTML.
  */
 
-import type { Answer, Language, Question, QuestionList, QuestionSummary, Site } from './index.js';
+import type { Answer, Language, MessageLanguage, Question, QuestionList, QuestionSummary, Site } from './index.js';
 
 /** A handler of an event of a node. */
 export type Handler = (event: Event) => void;
@@ -295,13 +295,19 @@ export function fill(text: string, ...values: Array<string | number>): string {
   return text.replace(/%[sd]/g, () => String(values[i++] ?? ''));
 }
 
-/** The language of a component: its lang, else the page's, else Dutch. */
+/** The language of a component: its lang, else the page's (da of da-DK), else Dutch. */
 export function languageOf(lang: string | null | undefined, page?: string | null): Language {
   for (const asked of [lang, page]) {
-    const code = (asked ?? '').toLowerCase().slice(0, 2);
-    if (code === 'nl' || code === 'en' || code === 'it') return code;
+    const code = (asked ?? '').toLowerCase().split('-')[0] ?? '';
+    if (/^[a-z]{2,3}$/.test(code)) return code;
   }
   return 'nl';
+}
+
+/** The language of a component's own words: its language when Help has words in it, else English. */
+export function wordsLanguageOf(lang: Language): MessageLanguage {
+  if (lang === 'nl' || lang === 'it') return lang as MessageLanguage;
+  return 'en';
 }
 
 /** The day of an RFC 3339 time, in the language. */

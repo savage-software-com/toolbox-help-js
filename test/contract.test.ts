@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { DEFAULT_BASE_URL, ERROR_CODES, Help, LANGUAGES, MEMBER_HEADER, VERSION } from '../src/index.js';
+import { DEFAULT_BASE_URL, ERROR_CODES, Help, MEMBER_HEADER, VERSION } from '../src/index.js';
 import { checkAnswer, checkRequest, contract, match, operations, resolve, root } from './contract.js';
 
 /** The client's method for each operation of the contract; getImage is for an <img>, not for the client. */
@@ -56,7 +56,9 @@ test('the languages, the member header and the address are those of openapi.json
   for (const { operation } of operations()) {
     if (operation.operationId === 'getImage') continue;
     const lang = operation.parameters?.find((p) => p.name === 'lang');
-    assert.deepEqual(lang?.schema?.enum, [...LANGUAGES], `${operation.operationId}: lang`);
+    // Any language of the team, such as da; Help's own messages in LANGUAGES.
+    assert.equal(lang?.schema?.enum, undefined, `${operation.operationId}: lang`);
+    assert.equal(lang?.schema?.pattern, '^[a-z]{2,3}$', `${operation.operationId}: lang`);
   }
 
   const headers = new Set(
@@ -79,7 +81,7 @@ test('the paths of the contract are matched with their parameters', () => {
 });
 
 test('the check of the contract finds what does not hold to it', () => {
-  const url = new URL('http://x/questions?sort=hot&page=0&lang=de&extra=1');
+  const url = new URL('http://x/questions?sort=hot&page=0&lang=Deutsch&extra=1');
   const problems = checkRequest('GET', url, {}, undefined);
   assert.equal(problems.length, 5, problems.join('\n'));
 

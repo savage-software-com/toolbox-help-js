@@ -31,6 +31,7 @@ import {
   toHTML,
   type VNode,
   WORDS,
+  wordsLanguageOf,
 } from '../src/views.js';
 import { root } from './contract.js';
 
@@ -134,7 +135,12 @@ test('h and toHTML: text is text, only raw HTML is HTML', () => {
 test('the language: lang, else the page, else Dutch', () => {
   assert.equal(languageOf('it', 'en'), 'it');
   assert.equal(languageOf(null, 'en-GB'), 'en');
-  assert.equal(languageOf('de', 'fr'), 'nl');
+  // Any language of the team, such as Danish; its own words then in English.
+  assert.equal(languageOf('da', 'fr'), 'da');
+  assert.equal(languageOf(null, 'da-DK'), 'da');
+  assert.equal(languageOf(null, null), 'nl');
+  assert.equal(wordsLanguageOf('da'), 'en');
+  assert.equal(wordsLanguageOf('it'), 'it');
 });
 
 test('links: the template with ref and number, else the address Help gives, never javascript:', () => {
