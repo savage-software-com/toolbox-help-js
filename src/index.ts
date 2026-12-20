@@ -92,6 +92,10 @@ export interface QuestionList {
   page: number;
   /** Whether there is a next page. */
   more: boolean;
+  /** How many questions the list has on all its pages. */
+  total?: number;
+  /** How many questions a page has. */
+  page_size?: number;
 }
 
 /** An image in a question's text. */
