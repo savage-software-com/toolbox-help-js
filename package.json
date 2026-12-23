@@ -1,6 +1,6 @@
 {
   "name": "@savage-software/toolbox-help",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "The JavaScript and TypeScript client of the API of Help, the questions-and-answers tool of the Savage Software Toolbox, with its web components <help-search>, <help-list>, <help-question> and <help-ask> for a team's own site.",
   "keywords": [
     "help",
