@@ -227,6 +227,14 @@ export interface CallOptions {
   language?: Language;
   /** The session of a member signed in with a code; '' for none. */
   session?: string;
+  /**
+   * On a server, for whom the call is: the visitor's internet address. Help
+   * then limits each visitor on their own, so that one of them cannot use up
+   * the limit of the whole site. Give the address of the connection, or the
+   * one the site's own proxy saw, never a header a visitor can write. It is
+   * sent with a secret key only.
+   */
+  visitor?: string;
 }
 
 /** What the API answers when a request did not go. */
@@ -349,6 +357,9 @@ export const DEFAULT_BASE_URL = 'https://help.savage-software.com/api/v1';
 
 /** The header with the session of a member. */
 export const MEMBER_HEADER = 'Help-Member';
+
+/** The header with the internet address of the visitor a server asks for. */
+export const VISITOR_HEADER = 'Help-Visitor';
 
 /** The prefixes of the keys. */
 export const PUBLIC_PREFIX = 'help_pk_';
@@ -587,6 +598,7 @@ export class Help {
     const headers: Record<string, string> = { Accept: 'application/json', Authorization: `Bearer ${this.#key}` };
     if (language) headers['Accept-Language'] = language;
     if (session) headers[MEMBER_HEADER] = session;
+    if (req.options.visitor && this.secret) headers[VISITOR_HEADER] = req.options.visitor;
 
     const init: RequestInit = { method, headers, credentials: 'omit' };
     if (req.raw) {

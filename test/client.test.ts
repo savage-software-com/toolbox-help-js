@@ -10,6 +10,7 @@ import {
   isSignedOut,
   type Language,
   MEMBER_HEADER,
+  VISITOR_HEADER,
 } from '../src/index.js';
 import { BASE, FakeHelp, ORIGINS, PUBLIC_KEY, SECRET_KEY, SITE_NAME } from './fake-help.js';
 
@@ -57,6 +58,19 @@ test('site: the Help, with the key and in the language asked', async () => {
   assert.equal(sent?.url.searchParams.get('lang'), 'en');
   assert.equal(sent?.headers['Accept-Language'], 'en');
   assert.equal(sent?.headers[MEMBER_HEADER], undefined);
+});
+
+test('the visitor of a call goes with a secret key only', async () => {
+  const visitor = '203.0.113.7';
+
+  await client({ key: SECRET_KEY }).site({ visitor });
+  assert.equal(fake.sent[0]?.headers[VISITOR_HEADER], visitor);
+
+  await client({ key: SECRET_KEY }).site();
+  assert.equal(fake.sent[0]?.headers[VISITOR_HEADER], undefined);
+
+  await client({ key: PUBLIC_KEY }).site({ visitor });
+  assert.equal(fake.sent[0]?.headers[VISITOR_HEADER], undefined);
 });
 
 test('the language of a call goes over the client own; without one, none is sent', async () => {

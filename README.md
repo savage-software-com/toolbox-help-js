@@ -61,13 +61,29 @@ const asked = await femke.ask({ title: 'How do I fix a flat tyre?', body: 'The b
 | `signOut()`, `me()`, `setName(name)`                    | The member's session and name                              |
 | `uploadImage(name, contentType, data)`                  | An image for a text: put its `markdown` in the body        |
 
-Every method takes `{ language, session }` last, over the client's own.
+Every method takes `{ language, session, visitor }` last, the first two over
+the client's own.
 A method that needs a member, called without a session, is not sent: it
 fails with a `HelpError` `sign_in` with status 0. The options of the
 constructor are `key`, `baseUrl` (`https://help.savage-software.com/api/v1`
 by default), `language`, `session` and `fetch`. Times are RFC 3339; a
 question's `html` and an answer's `html` are safe HTML Help wrote from the
 Markdown.
+
+## Visitors, on a server
+
+Help limits a secret key to 300 requests a minute, 30 of them changes, for
+the whole site. Say for whom each call is, and one visitor cannot use that
+up for everyone: they then have 100 a minute of their own, 10 of them
+changes.
+
+```js
+await help.requestCode(email, { visitor: req.socket.remoteAddress });
+```
+
+Give the address of the connection, or the one your own proxy saw; never a
+header a visitor can write themselves, such as `X-Forwarded-For` as it came
+in. With a public key it is not sent: Help sees the browser itself.
 
 ## Languages
 
