@@ -20,7 +20,7 @@
  */
 
 /** The version of this client. */
-export const VERSION = '0.2.0';
+export const VERSION = '0.2.1';
 
 /** A language of Help's own messages and words. */
 export type MessageLanguage = 'nl' | 'en' | 'it';

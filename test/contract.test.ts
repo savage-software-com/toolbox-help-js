@@ -123,3 +123,12 @@ test('the check of the contract finds what does not hold to it', () => {
   assert.equal(checkAnswer('GET', '/site', 418, 'application/json', '{}').length, 1);
   assert.deepEqual(checkAnswer('DELETE', '/members/session', 204, null, ''), []);
 });
+
+test('the README installs this version, and the script a page loads is the built one', () => {
+  const readme = readFileSync(new URL('README.md', root), 'utf8');
+  const versions = [...readme.matchAll(/toolbox-help-js[#@]v([\d.]+)/g)].map(([, version]) => version);
+  assert.deepEqual(versions, [VERSION, VERSION]);
+
+  const script = readFileSync(new URL('dist/help-components.js', root), 'utf8');
+  assert.ok(script.includes(`toolbox-help ${VERSION} `));
+});

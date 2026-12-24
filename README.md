@@ -19,6 +19,16 @@ The team makes its keys in Help (Instellingen › Op je eigen site):
   a page; the client refuses it in a browser, and Help refuses it from one
   (`secret_in_browser`): revoke it and make a new one.
 
+## Install
+
+```sh
+npm install --allow-git=root github:savage-software-com/toolbox-help-js#v0.2.1
+```
+
+npm fetches it from GitHub, built and all: `dist` is in the repository, and
+no script runs on your side. From npm 12 a package from GitHub needs
+`--allow-git=root`. A site without a server needs no install, see [the web components](#the-web-components).
+
 ## The client
 
 ```js
@@ -140,7 +150,7 @@ with an empty `code` and its text as `message`.
 For a site without a server: one script, and the elements where they go.
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@savage-software/toolbox-help/dist/help-components.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/savage-software-com/toolbox-help-js@v0.2.1/dist/help-components.js" defer></script>
 
 <help-search for="questions"></help-search>
 <help-list id="questions" key="help_pk_…" link="/help/question.html?question={ref}"></help-list>
